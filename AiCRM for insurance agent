@@ -1,0 +1,304 @@
+"use client";
+
+import React, { useState } from "react";
+import { 
+  ShieldCheck, 
+  Phone, 
+  MessageCircle, 
+  FileText, 
+  CheckCircle2, 
+  ArrowRight, 
+  Smartphone, 
+  Award, 
+  TrendingUp, 
+  Users, 
+  Building2, 
+  ChevronRight,
+  UserCheck,
+  Zap,
+  Lock
+} from "lucide-react";
+
+export default function InsuranceAdvisorPortal() {
+  const [mobileOrCode, setMobileOrCode] = useState("");
+  const [step, setStep] = useState<"input" | "otp">("input");
+  const [otp, setOtp] = useState("");
+  const [error, setError] = useState("");
+  const [successMsg, setSuccessMsg] = useState("");
+
+  const handleLoginSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mobileOrCode || mobileOrCode.length < 6) {
+      setError("Please enter a valid 10-digit mobile number or partner code.");
+      return;
+    }
+    setError("");
+    setStep("otp");
+  };
+
+  const handleOtpSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (otp.length < 4) {
+      setError("Please enter a valid 4-digit OTP.");
+      return;
+    }
+    setError("");
+    setSuccessMsg("Successfully logged in! Redirecting to your CRM dashboard...");
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-blue-600 selection:text-white">
+      {/* Top Header */}
+      <header className="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <ShieldCheck className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <span className="font-bold text-lg tracking-tight text-white block leading-none">Policy Buddy</span>
+              <span className="text-xs text-blue-400 font-medium">PB Partners Network</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <a 
+              href="tel:7709446589" 
+              className="hidden sm:flex items-center gap-2 text-xs font-semibold bg-slate-900 border border-slate-800 px-3 py-2 rounded-lg hover:border-slate-700 transition"
+            >
+              <Phone className="w-3.5 h-3.5 text-blue-400" />
+              <span>7709446589</span>
+            </a>
+            <a 
+              href="#login-section" 
+              className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition shadow-md shadow-blue-600/30"
+            >
+              Advisor Login
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 py-8 space-y-16">
+        {/* Hero Section */}
+        <section className="grid md:grid-cols-2 gap-8 items-center py-6">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold">
+              <Zap className="w-3.5 h-3.5" /> Zero Investment • 100% Free Onboarding
+            </div>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+              Build Your Own <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Insurance Business</span> with PB Partners
+            </h1>
+            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Join India's fastest-growing digital insurance platform. Get your independent CRM, instant quotes, highest payouts, and automated customer tools managed by Prashant Chandratre.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-3 py-2 rounded-lg">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Instant Payouts
+              </div>
+              <div className="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-3 py-2 rounded-lg">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Dedicated CRM
+              </div>
+              <div className="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 border border-slate-800 px-3 py-2 rounded-lg">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" /> 24x7 RM Support
+              </div>
+            </div>
+          </div>
+
+          {/* Login Card Component */}
+          <div id="login-section" className="bg-slate-900/90 border border-slate-800 p-6 sm:p-8 rounded-2xl shadow-2xl backdrop-blur-xl relative">
+            <div className="absolute -top-3 right-6 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+              Secure Portal
+            </div>
+            
+            <h3 className="text-xl font-bold text-white mb-2">Advisor Portal Login</h3>
+            <p className="text-slate-400 text-xs mb-6">Enter your registered mobile number or partner code to access your CRM.</p>
+
+            {successMsg ? (
+              <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-xl text-center text-sm font-medium">
+                {successMsg}
+              </div>
+            ) : step === "input" ? (
+              <form onSubmit={handleLoginSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">Mobile Number / Partner Code</label>
+                  <div className="relative">
+                    <Smartphone className="absolute left-3.5 top-3 w-4 h-4 text-slate-500" />
+                    <input 
+                      type="text" 
+                      value={mobileOrCode}
+                      onChange={(e) => setMobileOrCode(e.target.value)}
+                      placeholder="e.g. 7709446589"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 pl-10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition"
+                    />
+                  </div>
+                </div>
+                {error && <p className="text-rose-400 text-xs">{error}</p>}
+                <button 
+                  type="submit"
+                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2"
+                >
+                  <span>Get OTP</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleOtpSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">Enter 4-Digit OTP sent to mobile</label>
+                  <input 
+                    type="text" 
+                    maxLength={4}
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value)}
+                    placeholder="••••"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-center text-lg tracking-widest text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 transition"
+                  />
+                </div>
+                {error && <p className="text-rose-400 text-xs">{error}</p>}
+                <button 
+                  type="submit"
+                  className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2"
+                >
+                  <span>Verify & Login</span>
+                  <CheckCircle2 className="w-4 h-4" />
+                </button>
+                <button 
+                  type="button" 
+                  onClick={() => setStep("input")}
+                  className="w-full text-xs text-slate-400 hover:text-white transition text-center pt-1"
+                >
+                  Change mobile number / code
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+
+        {/* Documents Required Grid */}
+        <section className="space-y-6">
+          <div className="text-center max-w-xl mx-auto">
+            <h2 className="text-2xl font-bold text-white">Documents Required for Registration</h2>
+            <p className="text-slate-400 text-sm mt-1">Keep these documents ready for instant digital onboarding.</p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            {[
+              { title: "PAN Card", desc: "Identity & Tax Proof" },
+              { title: "Aadhaar Card", desc: "Address Verification" },
+              { title: "Bank Details", desc: "Passbook / Cancelled Cheque" },
+              { title: "10th Pass Certificate", desc: "Educational Record" },
+              { title: "Active Mobile No.", desc: "Linked with Aadhaar" },
+              { title: "Email ID", desc: "For Portal Credentials" },
+              { title: "Live Selfie", desc: "Identity Verification" },
+            ].map((doc, idx) => (
+              <div key={idx} className="bg-slate-900 border border-slate-800/80 p-4 rounded-xl flex flex-col justify-between hover:border-slate-700 transition">
+                <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 mb-3">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-sm text-white">{doc.title}</h4>
+                  <p className="text-xs text-slate-400 mt-0.5">{doc.desc}</p>
+                </div>
+              </div>
+            ))}
+            <div className="bg-gradient-to-br from-blue-900/40 to-indigo-900/40 border border-blue-500/30 p-4 rounded-xl flex flex-col justify-center items-center text-center">
+              <span className="text-xs font-extrabold text-blue-400 uppercase tracking-wider">Cost</span>
+              <span className="text-lg font-bold text-white mt-1">100% Free</span>
+              <span className="text-[11px] text-slate-300 mt-0.5">No Hidden Charges</span>
+            </div>
+          </div>
+        </section>
+
+        {/* CRM Workflow Section */}
+        <section className="space-y-6 bg-slate-900/50 border border-slate-800/80 p-6 sm:p-8 rounded-2xl">
+          <div className="max-w-xl">
+            <h2 className="text-2xl font-bold text-white">Step-by-Step CRM Workflow</h2>
+            <p className="text-slate-400 text-sm mt-1">How you manage leads, quotes, and policies on your own CRM portal.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {[
+              { step: "01", title: "Get Your CRM", desc: "Receive your dedicated CRM dashboard after document verification." },
+              { step: "02", title: "OTP Login", desc: "Login securely to pbpartners.com using your registered mobile number." },
+              { step: "03", title: "Collect Details", desc: "Gather vehicle RC, old insurance copy, PAN, and Aadhaar from customers." },
+              { step: "04", title: "Create Lead", desc: "Generate your own unique lead directly inside your CRM system." },
+              { step: "05", title: "Generate Quotation", desc: "Create vehicle quotes via PBPartners.com after entering correct data." },
+              { step: "06", title: "Share via WhatsApp", desc: "Share final quotes directly to customers via integrated WhatsApp." },
+              { step: "07", title: "Payment Link", desc: "Generate official payment links and share them with the customer." },
+              { step: "08", title: "Deliver Policy", desc: "Send policy copies instantly upon payment confirmation." },
+              { step: "09", title: "Renewal Tracking", desc: "Record customer data on CRM for automated future renewals." },
+            ].map((item, idx) => (
+              <div key={idx} className="bg-slate-950 border border-slate-800/80 p-4 rounded-xl relative">
+                <span className="absolute top-3 right-3 text-xs font-bold text-blue-500/40 font-mono">{item.step}</span>
+                <h4 className="font-semibold text-sm text-white mb-1">{item.title}</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Benefits Section */}
+        <section className="space-y-6">
+          <div className="text-center max-w-xl mx-auto">
+            <h2 className="text-2xl font-bold text-white">Benefits After Joining</h2>
+            <p className="text-slate-400 text-sm mt-1">Unlock high rewards, dedicated tools, and comprehensive support.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { title: "Aggressive Payout Grid", desc: "Earn highest commission margins in motor & health insurance." },
+              { title: "Monthly Portfolio Scheme", desc: "Extra bonuses and rewards on hitting your monthly milestones." },
+              { title: "Quarterly / Annual Clubs", desc: "Exclusive access to elite advisor clubs, trips, and accolades." },
+              { title: "LMC Coins & Rewards", desc: "Earn digital coins redeemable against exciting gifts and vouchers." },
+              { title: "Renewal Protection", desc: "Secure your recurring income with automated renewal tracking." },
+              { title: "On-Demand Payouts", desc: "Withdraw your earned commissions whenever you need them." },
+              { title: "Online Tracking", desc: "Real-time visibility on all your policies, leads, and earnings." },
+              { title: "24x7 VRM Support", desc: "Dedicated local RM assistance whenever you face hurdles." },
+            ].map((b, idx) => (
+              <div key={idx} className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-3">
+                  <Award className="w-4 h-4" />
+                </div>
+                <h4 className="font-semibold text-sm text-white mb-1">{b.title}</h4>
+                <p className="text-xs text-slate-400">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Advisor Contact Section */}
+        <section className="bg-gradient-to-r from-blue-950/60 to-indigo-950/60 border border-blue-500/20 p-6 sm:p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center md:text-left">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full">
+              <UserCheck className="w-3.5 h-3.5" /> Your Dedicated Guide
+            </div>
+            <h3 className="text-2xl font-bold text-white">Prashant Chandratre</h3>
+            <p className="text-slate-300 text-sm max-w-md">
+              Get complete live CRM walkthrough, daily lead generation tips, and WhatsApp status creatives to hit your targets.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <a 
+              href="tel:7709446589" 
+              className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30"
+            >
+              <Phone className="w-4 h-4" />
+              <span>Call: 7709446589</span>
+            </a>
+            <a 
+              href="https://wa.me/917709446589" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/30"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp Chat</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-900 bg-slate-950 py-8 mt-16 text-center text-xs text-slate-500">
+        <p>© 2026 Policy Buddy (PB Partners Network). Managed by Prashant Chandratre. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
